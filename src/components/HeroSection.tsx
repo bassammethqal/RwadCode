@@ -50,7 +50,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#FE6600]/30 bg-[#FE6600]/10 text-[#FE6600] text-xs font-semibold"
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span className={isRtl ? "" : "font-mono-tech tracking-wider"}>{t.hero.badge}</span>
+              <span>{t.hero.slogan}</span>
             </motion.div>
 
             <motion.h1
@@ -75,6 +75,15 @@ export function HeroSection() {
               {t.hero.subtitle}
             </motion.p>
 
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: EDITORIAL_EASE }}
+              className="text-sm font-medium text-[#021D35] dark:text-slate-200 border-s-2 border-[#FE6600] ps-3.5"
+            >
+              {t.hero.marketingLine}
+            </motion.p>
+
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -90,7 +99,7 @@ export function HeroSection() {
               </a>
 
               <a
-                href="#portfolio"
+                href="#services"
                 className="inline-flex items-center gap-2 h-12 px-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[#021D35] dark:hover:border-white/40 text-[var(--text-primary)] font-semibold text-sm sm:text-base transition-all active:scale-[0.98]"
               >
                 <span>{t.hero.secondaryCta}</span>

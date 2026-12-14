@@ -24,20 +24,17 @@ export function ProcessSection() {
           </p>
         </Reveal>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Connecting timeline rail on desktop */}
-          <div className="hidden lg:block absolute top-11 inset-x-10 h-px bg-[var(--border-strong)]" />
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {t.process.steps.map((step, idx) => (
             <motion.div
               key={step.number}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.09, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.5, delay: idx * 0.06, ease: EDITORIAL_EASE }}
               className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 hover:border-[#FE6600]/50 transition-colors"
             >
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-5">
                 <span className="w-11 h-11 rounded-xl bg-[#021D35] dark:bg-[#FE6600] text-white font-mono-tech font-bold text-sm flex items-center justify-center shadow-md">
                   {step.number}
                 </span>
@@ -46,7 +43,7 @@ export function ProcessSection() {
                 </span>
               </div>
 
-              <h3 className="font-display font-bold text-lg text-[var(--text-primary)] mb-2.5">
+              <h3 className="font-display font-bold text-lg text-[var(--text-primary)] mb-2">
                 {step.title}
               </h3>
               <p className={`text-sm text-[var(--text-secondary)] ${isRtl ? "leading-[1.85]" : "leading-[1.65]"}`}>
@@ -55,6 +52,10 @@ export function ProcessSection() {
             </motion.div>
           ))}
         </div>
+
+        <Reveal delay={0.1} className="mt-10 text-center">
+          <p className="font-display font-bold text-lg text-[#FE6600]">{t.process.closingCta}</p>
+        </Reveal>
       </div>
     </section>
   );

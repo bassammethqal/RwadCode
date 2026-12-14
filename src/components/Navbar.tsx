@@ -43,7 +43,9 @@ export function Navbar() {
     { href: "#hero", label: t.nav.home },
     { href: "#about", label: t.nav.about },
     { href: "#services", label: t.nav.services },
+    { href: "#sectors", label: t.nav.sectors },
     { href: "#portfolio", label: t.nav.portfolio },
+    { href: "#faq", label: t.nav.faq },
     { href: "#contact", label: t.nav.contact },
   ];
 

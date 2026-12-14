@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { Globe, Smartphone, Database, Palette, Headphones } from "lucide-react";
+import { Globe, Smartphone, Database, Palette, ShoppingBag, Headphones, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { Reveal, EDITORIAL_EASE } from "./MotionPrimitives";
 import type { ServiceItem } from "@/data/content";
@@ -19,7 +19,7 @@ function ServiceCanvasPreview({ type }: { type: ServiceItem["previewType"] }) {
           </div>
           <span className="text-[10px] font-mono-tech text-[var(--text-muted)]">https://rowad-client.sa</span>
           <span className="text-[10px] font-mono-tech text-emerald-600 dark:text-emerald-400 font-semibold">
-            99/100
+            SEO READY
           </span>
         </div>
         <div className="pt-3 grid grid-cols-3 gap-2" dir="ltr">
@@ -41,7 +41,7 @@ function ServiceCanvasPreview({ type }: { type: ServiceItem["previewType"] }) {
         <div className="space-y-1.5 flex-1">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-[11px] font-mono-tech text-[var(--text-secondary)]">iOS 18 • Android 15</span>
+            <span className="text-[11px] font-mono-tech text-[var(--text-secondary)]">iOS • Android</span>
           </div>
           <div className="h-2 w-4/5 rounded bg-[#021D35]/15 dark:bg-white/15" />
           <div className="h-2 w-3/5 rounded bg-[#FE6600]/45" />
@@ -70,7 +70,7 @@ function ServiceCanvasPreview({ type }: { type: ServiceItem["previewType"] }) {
           </div>
           <div className="grid grid-cols-3 gap-2">
             <span>INVOICING</span>
-            <span>ZATCA</span>
+            <span>ERP</span>
             <span className="text-right text-[#FE6600]">VERIFIED</span>
           </div>
         </div>
@@ -91,13 +91,25 @@ function ServiceCanvasPreview({ type }: { type: ServiceItem["previewType"] }) {
     );
   }
 
+  if (type === "ecommerce") {
+    return (
+      <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex items-center justify-between" dir="ltr">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FE6600]" />
+          <span className="text-[11px] font-mono-tech text-[var(--text-primary)] font-semibold">CHECKOUT</span>
+        </div>
+        <span className="text-[10px] font-mono-tech text-emerald-600 dark:text-emerald-400">ORDERS + PAY</span>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex items-center justify-between" dir="ltr">
       <div className="flex items-center gap-2">
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-[11px] font-mono-tech text-[var(--text-primary)] font-semibold">99.98% SLA</span>
+        <span className="text-[11px] font-mono-tech text-[var(--text-primary)] font-semibold">ARCHITECTURE &amp; STRATEGY</span>
       </div>
-      <span className="text-[10px] font-mono-tech text-[#FE6600]">24/7 ON-CALL</span>
+      <span className="text-[10px] font-mono-tech text-[#FE6600]">PLAN • BUILD • SCALE</span>
     </div>
   );
 }
@@ -107,11 +119,13 @@ const ICONS = {
   mobile: Smartphone,
   systems: Database,
   uiux: Palette,
+  ecommerce: ShoppingBag,
   support: Headphones,
 };
 
 export function ServicesSection() {
   const { t, isRtl } = useApp();
+  const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
 
   return (
     <section id="services" className="scroll-mt-20 py-20 lg:py-28 relative border-t border-[var(--border-subtle)]">
@@ -139,7 +153,7 @@ export function ServicesSection() {
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: EDITORIAL_EASE }}
+                transition={{ duration: 0.5, delay: idx * 0.05, ease: EDITORIAL_EASE }}
                 whileHover={{ y: -4 }}
                 className={`${service.spanClass} group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 flex flex-col justify-between hover:border-[#FE6600]/50 hover:shadow-[0_18px_40px_-18px_rgba(2,29,53,0.16)] transition-all duration-300`}
               >
@@ -183,6 +197,20 @@ export function ServicesSection() {
             );
           })}
         </div>
+
+        {/* Motivational Closing Line */}
+        <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center justify-between gap-4 p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <p className="font-display font-bold text-lg text-[var(--text-primary)]">
+            {t.services.closingCta}
+          </p>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#FE6600] hover:bg-[#E55A00] text-white text-sm font-semibold transition-all active:scale-[0.98]"
+          >
+            <span>{t.nav.cta}</span>
+            <ArrowIcon className="w-4 h-4" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

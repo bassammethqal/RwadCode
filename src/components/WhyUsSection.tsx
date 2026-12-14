@@ -2,15 +2,17 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { Cpu, Users, Clock, Layers } from "lucide-react";
+import { Sparkles, Users, Cpu, ShieldCheck, Layers, Handshake } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { Reveal, EDITORIAL_EASE } from "./MotionPrimitives";
 
 const WHY_ICONS = {
-  cpu: Cpu,
+  sparkles: Sparkles,
   users: Users,
-  clock: Clock,
+  cpu: Cpu,
+  shield: ShieldCheck,
   layers: Layers,
+  handshake: Handshake,
 };
 
 export function WhyUsSection() {
@@ -37,7 +39,7 @@ export function WhyUsSection() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.why.items.map((item, idx) => {
             const Icon = WHY_ICONS[item.icon];
             return (
@@ -46,10 +48,10 @@ export function WhyUsSection() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: EDITORIAL_EASE }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: EDITORIAL_EASE }}
                 className="group p-6 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-[#FE6600]/60 transition-all duration-300"
               >
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-xl bg-[#FE6600]/15 border border-[#FE6600]/30 flex items-center justify-center text-[#FE6600] group-hover:scale-105 transition-transform">
                     <Icon className="w-6 h-6" />
                   </div>
@@ -66,6 +68,16 @@ export function WhyUsSection() {
             );
           })}
         </div>
+
+        <Reveal delay={0.12} className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-display font-bold text-lg text-white">{t.why.closingCta}</p>
+          <a
+            href="#contact"
+            className="h-11 px-5 rounded-xl bg-[#FE6600] hover:bg-[#E55A00] text-white text-sm font-semibold inline-flex items-center justify-center transition-colors"
+          >
+            {t.nav.cta}
+          </a>
+        </Reveal>
       </div>
     </section>
   );

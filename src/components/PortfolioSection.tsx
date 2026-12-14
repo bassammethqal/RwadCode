@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpLeft, ArrowUpRight, X, CheckCircle2, Layers } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, X, CheckCircle2, Layers, FolderKanban } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { Reveal, EDITORIAL_EASE } from "./MotionPrimitives";
 import type { ProjectItem } from "@/data/content";
@@ -44,7 +44,7 @@ export function PortfolioSection() {
             </p>
           </Reveal>
 
-          {/* Interactive Filter Pills */}
+          {/* Filter Pills — ready for future real projects */}
           <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] self-start lg:self-auto">
             {t.portfolio.filters.map((f) => {
               const active = filter === f.id;
@@ -71,93 +71,83 @@ export function PortfolioSection() {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.article
-                layout
-                key={project.id}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-hidden hover:border-[#FE6600]/60 hover:shadow-[0_20px_48px_-20px_rgba(2,29,53,0.2)] transition-all"
+        {/* Empty State (when no real projects are added yet) OR Real Projects Grid */}
+        {filteredProjects.length === 0 ? (
+          <Reveal>
+            <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-10 sm:p-14 text-center max-w-3xl mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-[#FE6600]/12 border border-[#FE6600]/25 text-[#FE6600] flex items-center justify-center mx-auto mb-5">
+                <FolderKanban className="w-7 h-7" />
+              </div>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] mb-3">
+                {t.portfolio.emptyTitle}
+              </h3>
+              <p className={`text-sm sm:text-base text-[var(--text-secondary)] max-w-xl mx-auto mb-7 ${isRtl ? "leading-[1.85]" : "leading-[1.7]"}`}>
+                {t.portfolio.emptyDescription}
+              </p>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#FE6600] hover:bg-[#E55A00] text-white text-sm font-semibold shadow-[0_10px_24px_-8px_rgba(254,102,0,0.5)] transition-all active:scale-[0.98]"
               >
-                {/* Living Software Canvas Mockup Header */}
-                <div className="p-5 sm:p-6 bg-[#021D35] text-white border-b border-white/10">
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10" dir="ltr">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FE6600]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                    </div>
-                    <span className="text-[11px] font-mono-tech text-slate-300 truncate">
-                      {project.previewMock.url}
-                    </span>
-                    <span className="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-white/10 text-[#FE6600]">
-                      {project.previewMock.status}
-                    </span>
-                  </div>
-
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <span className="text-xs text-slate-300 block mb-1">{project.previewMock.metricLabel}</span>
-                      <span className="font-display font-bold text-3xl text-white" dir="ltr">
-                        {project.previewMock.metricValue}
+                <span>{t.portfolio.emptyCta}</span>
+                <ArrowIcon className="w-4 h-4" />
+              </a>
+            </div>
+          </Reveal>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project) => (
+                <motion.article
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                  onClick={() => setSelectedProject(project)}
+                  className="group cursor-pointer rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-hidden hover:border-[#FE6600]/60 hover:shadow-[0_20px_48px_-20px_rgba(2,29,53,0.2)] transition-all"
+                >
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="px-2.5 py-1 rounded-md bg-[#FE6600]/10 text-[#FE6600] text-xs font-semibold">
+                        {project.categoryLabel}
+                      </span>
+                      <span className="font-mono-tech text-xs text-[var(--text-muted)]" dir="ltr">
+                        {project.year}
                       </span>
                     </div>
-                    <div className="flex gap-1.5 items-end h-12" dir="ltr">
-                      <span className="w-2.5 h-5 rounded-t bg-white/15" />
-                      <span className="w-2.5 h-8 rounded-t bg-white/25" />
-                      <span className="w-2.5 h-6 rounded-t bg-white/20" />
-                      <span className="w-2.5 h-11 rounded-t bg-[#FE6600]" />
+
+                    <h3 className="font-display font-bold text-xl text-[var(--text-primary)] mb-2 group-hover:text-[#FE6600] transition-colors">
+                      {project.title}
+                    </h3>
+
+                    <p className={`text-sm text-[var(--text-secondary)] mb-5 ${isRtl ? "leading-[1.85]" : "leading-[1.65]"}`}>
+                      {project.summary}
+                    </p>
+
+                    <div className="flex items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
+                      <div className="flex flex-wrap gap-1.5" dir="ltr">
+                        {project.stack.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded bg-[var(--bg-surface-muted)] text-[11px] font-mono-tech text-[var(--text-secondary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FE6600] shrink-0">
+                        <span>{t.portfolio.viewDetails}</span>
+                        <ArrowIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                      </span>
                     </div>
                   </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-md bg-[#FE6600]/10 text-[#FE6600] text-xs font-semibold">
-                      {project.categoryLabel}
-                    </span>
-                    <span className="font-mono-tech text-xs text-[var(--text-muted)]" dir="ltr">
-                      {project.year}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display font-bold text-xl text-[var(--text-primary)] mb-2 group-hover:text-[#FE6600] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className={`text-sm text-[var(--text-secondary)] mb-5 ${isRtl ? "leading-[1.85]" : "leading-[1.65]"}`}>
-                    {project.summary}
-                  </p>
-
-                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
-                    <div className="flex flex-wrap gap-1.5" dir="ltr">
-                      {project.stack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded bg-[var(--bg-surface-muted)] text-[11px] font-mono-tech text-[var(--text-secondary)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FE6600] shrink-0">
-                      <span>{t.portfolio.viewDetails}</span>
-                      <ArrowIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
       </div>
 
       {/* Project Details Modal */}

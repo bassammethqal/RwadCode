@@ -15,7 +15,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   spanClass: string;
-  previewType: "web" | "mobile" | "systems" | "uiux" | "support";
+  previewType: "web" | "mobile" | "systems" | "uiux" | "ecommerce" | "support";
   metrics: string[];
 }
 
@@ -24,7 +24,21 @@ export interface WhyItem {
   code: string;
   title: string;
   description: string;
-  icon: "cpu" | "users" | "clock" | "layers";
+  icon: "sparkles" | "users" | "cpu" | "shield" | "layers" | "handshake";
+}
+
+export interface SectorItem {
+  id: string;
+  title: string;
+  icon:
+    | "building"
+    | "shopping"
+    | "home"
+    | "utensils"
+    | "graduation"
+    | "stethoscope"
+    | "hotel"
+    | "rocket";
 }
 
 export interface ProjectItem {
@@ -53,21 +67,30 @@ export interface ProcessStep {
   description: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface Dictionary {
   nav: {
     home: string;
     about: string;
     services: string;
+    sectors: string;
     portfolio: string;
+    faq: string;
     contact: string;
     cta: string;
     langToggleTitle: string;
     themeToggleTitle: string;
   };
   hero: {
-    badge: string;
+    slogan: string;
     h1: string;
     subtitle: string;
+    marketingLine: string;
     primaryCta: string;
     secondaryCta: string;
     copyCode: string;
@@ -75,28 +98,41 @@ export interface Dictionary {
     tabs: CodeTab[];
   };
   about: {
-    tag: string;
     title: string;
     description: string;
-    stats: { value: string; numericTarget?: number; suffix?: string; prefix?: string; label: string }[];
+    marketingQuote: string;
+    visionTitle: string;
+    visionText: string;
+    missionTitle: string;
+    missionText: string;
+    valuesTitle: string;
+    values: { title: string; description: string }[];
   };
   services: {
-    tag: string;
     title: string;
     subtitle: string;
+    closingCta: string;
     items: ServiceItem[];
   };
-  why: {
-    tag: string;
+  sectors: {
     title: string;
     subtitle: string;
+    marketingLine: string;
+    items: SectorItem[];
+  };
+  why: {
+    title: string;
+    subtitle: string;
+    closingCta: string;
     items: WhyItem[];
   };
   portfolio: {
-    tag: string;
     title: string;
     subtitle: string;
     filters: { id: "all" | "web" | "mobile" | "systems"; label: string }[];
+    emptyTitle: string;
+    emptyDescription: string;
+    emptyCta: string;
     viewDetails: string;
     modalTech: string;
     modalImpact: string;
@@ -105,19 +141,29 @@ export interface Dictionary {
     projects: ProjectItem[];
   };
   process: {
-    tag: string;
     title: string;
     subtitle: string;
+    closingCta: string;
     steps: ProcessStep[];
   };
-  contact: {
-    tag: string;
+  faq: {
     title: string;
     subtitle: string;
+    items: FaqItem[];
+  };
+  contact: {
+    title: string;
+    subtitle: string;
+    marketingLine: string;
     emailLabel: string;
     copyEmail: string;
     copiedEmail: string;
     availability: string;
+    quickActions: {
+      quote: string;
+      discuss: string;
+      whatsapp: string;
+    };
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -126,6 +172,8 @@ export interface Dictionary {
       serviceLabel: string;
       servicePlaceholder: string;
       servicesOptions: string[];
+      budgetLabel: string;
+      budgetPlaceholder: string;
       detailsLabel: string;
       detailsPlaceholder: string;
       submit: string;
@@ -148,19 +196,22 @@ export const CONTENT: Record<Locale, Dictionary> = {
       home: "الرئيسية",
       about: "من نحن",
       services: "خدماتنا",
+      sectors: "القطاعات",
       portfolio: "أعمالنا",
+      faq: "الأسئلة الشائعة",
       contact: "تواصل معنا",
       cta: "اطلب مشروعك الآن",
       langToggleTitle: "Switch to English",
       themeToggleTitle: "تبديل المظهر",
     },
     hero: {
-      badge: "هندسة برمجية متقنة // ROWAD CODE",
+      slogan: "نصنع التقنية التي تقود أعمالك نحو المستقبل",
       h1: "نحول أفكارك الطموحة إلى حلول برمجية متكاملة تصنع الفارق.",
       subtitle:
         "في رواد كود، نصمم ونطور مواقع الويب، تطبيقات الجوال، والأنظمة الذكية بأحدث التقنيات لنمنح مشروعك حضوراً رقمياً قوياً يواكب المستقبل ويحقق أهدافك.",
-      primaryCta: "ابدأ مشروعك معنا",
-      secondaryCta: "استكشف أعمالنا",
+      marketingLine: "فكرتك تستحق أن تتحول إلى واقع رقمي مميز — لا نقدم مجرد برمجيات، بل نصنع حلولاً تخدم أهداف أعمالك.",
+      primaryCta: "اطلب عرض سعر",
+      secondaryCta: "استكشف خدماتنا",
       copyCode: "نسخ الكود",
       copiedCode: "تم النسخ",
       tabs: [
@@ -168,7 +219,7 @@ export const CONTENT: Record<Locale, Dictionary> = {
           id: "web",
           label: "تطوير الويب",
           filename: "rowad-platform.tsx",
-          framework: "Next.js 15 • Edge SSR",
+          framework: "Next.js • Edge Architecture",
           latency: "12ms",
           lines: [
             { num: "01", code: "import { createEdgeApp } from '@rowad/core';" },
@@ -176,11 +227,11 @@ export const CONTENT: Record<Locale, Dictionary> = {
             { num: "03", code: "" },
             { num: "04", code: "export const platform = createEdgeApp({", highlight: true },
             { num: "05", code: "  locale: 'ar-SA', direction: 'rtl'," },
-            { num: "06", code: "  performance: { lighthouse: 99, cache: 'stale-while-revalidate' },", highlight: true },
+            { num: "06", code: "  performance: { seo: 'optimized', responsive: true },", highlight: true },
             { num: "07", code: "  security: ['CSP-Strict', 'ZeroTrust-Auth']," },
             { num: "08", code: "});" },
             { num: "09", code: "" },
-            { num: "10", code: "await platform.deploy({ region: 'me-central-1', zeroDowntime: true });", highlight: true },
+            { num: "10", code: "await platform.deploy({ zeroDowntime: true });", highlight: true },
           ],
         },
         {
@@ -207,7 +258,7 @@ export const CONTENT: Record<Locale, Dictionary> = {
           id: "systems",
           label: "الأنظمة الذكية",
           filename: "erp-workflow.ts",
-          framework: "Node.js • PostgreSQL",
+          framework: "Custom ERP • PostgreSQL",
           latency: "14ms",
           lines: [
             { num: "01", code: "export async function syncInventoryLedger(tx: Transaction) {" },
@@ -225,38 +276,48 @@ export const CONTENT: Record<Locale, Dictionary> = {
       ],
     },
     about: {
-      tag: "01 // من نحن",
       title: "شركاؤك في الابتكار والتحول الرقمي",
       description:
         "رواد كود هي شركة برمجية متخصصة في بناء الحلول التقنية الحديثة للأفراد والشركات. نجمع بين الإبداع في التصميم والدقة في البرمجة لنقدم منتجات رقمية سريعة، آمنة، وسهلة الاستخدام. هدفنا ليس مجرد كتابة الأكواد، بل فهم احتياجك التجاري وبناء نظام تقني يساعدك على النمو والتوسع بثقة.",
-      stats: [
-        { value: "+15", numericTarget: 15, prefix: "+", label: "مشروعاً تقنياً منجزاً" },
-        { value: "+98%", numericTarget: 98, prefix: "+", suffix: "%", label: "نسبة رضا العملاء" },
-        { value: "24/7", label: "دعم فني واستشارات مستمرة" },
+      marketingQuote: "نترجم احتياجاتك إلى تجارب رقمية استثنائية — اجعل التقنية تعمل لصالح أعمالك.",
+      visionTitle: "رؤيتنا",
+      visionText:
+        "أن نكون شريكاً تقنياً موثوقاً في صناعة التحول الرقمي، وأن نساهم في بناء مستقبل رقمي أكثر تطوراً من خلال حلول برمجية مبتكرة ومستدامة.",
+      missionTitle: "رسالتنا",
+      missionText:
+        "تقديم حلول تقنية وبرمجية متكاملة تساعد الأفراد والشركات على تطوير أعمالهم، وتحسين كفاءتهم التشغيلية، وتعزيز حضورهم الرقمي، من خلال الجمع بين الابتكار والجودة وسهولة الاستخدام.",
+      valuesTitle: "قيمنا الأساسية",
+      values: [
+        { title: "الابتكار", description: "نبحث دائماً عن أفكار وحلول تقنية أكثر ذكاءً." },
+        { title: "الجودة", description: "نهتم بأدق التفاصيل في التصميم والبرمجة." },
+        { title: "الاحترافية", description: "نلتزم بمعايير العمل التقني الحديثة." },
+        { title: "الشفافية", description: "نؤمن بالتواصل الواضح مع عملائنا." },
+        { title: "الاستمرارية", description: "نحرص على تطوير الحلول ومواكبة التغيرات التقنية." },
+        { title: "رضا العملاء", description: "نجاح مشاريع عملائنا هو مقياس نجاحنا." },
       ],
     },
     services: {
-      tag: "02 // خدماتنا",
-      title: "حلول هندسية مصممة لتنمية أعمالك",
+      title: "خدماتنا المتكاملة لتنمية أعمالك",
       subtitle:
-        "نبني كل منتج رقمي كبنية تحتية متينة قابلة للتوسع، مع واجهات عصرية تمنح عملاءك تجربة لا تُنسى.",
+        "حلول رقمية مصممة لتنمو مع طموحاتك — نجمع بين الهندسة البرمجية المتينة وتجربة الاستخدام الراقية.",
+      closingCta: "مشروعك القادم يبدأ بفكرة، ونحن هنا لتنفيذها.",
       items: [
         {
           id: "web",
           tag: "WEB // 01",
-          title: "تطوير مواقع الويب",
+          title: "تطوير المواقع الإلكترونية",
           description:
-            "تصميم وبرمجة مواقع تعريفية، متاجر إلكترونية، ومنصات تفاعلية متجاوبة مع جميع الشاشات وسريعة الأداء.",
+            "نبني مواقع إلكترونية احترافية تعكس هوية نشاطك التجاري، وتوفر تجربة تصفح سلسة وسريعة، مع مراعاة التوافق مع محركات البحث وجميع الأجهزة.",
           spanClass: "lg:col-span-7",
           previewType: "web",
-          metrics: ["99 Performance", "SEO Ready", "SSR / Edge"],
+          metrics: ["SEO Ready", "Responsive", "High Speed"],
         },
         {
           id: "mobile",
           tag: "MOBILE // 02",
           title: "تطوير تطبيقات الجوال",
           description:
-            "بناء تطبيقات احترافية لأنظمة Android و iOS بتجربة مستخدم سلسة تلبي احتياجات عملائك أينما كانوا.",
+            "نحول أفكارك إلى تطبيقات عملية تسهل وصول عملائك إلى خدماتك، وتوفر تجربة استخدام متكاملة على الهواتف الذكية.",
           spanClass: "lg:col-span-5",
           previewType: "mobile",
           metrics: ["iOS & Android", "60fps UI", "Push & GPS"],
@@ -264,9 +325,9 @@ export const CONTENT: Record<Locale, Dictionary> = {
         {
           id: "systems",
           tag: "SYSTEMS // 03",
-          title: "الأنظمة الإدارية والبرمجيات الخاصة",
+          title: "الأنظمة الإدارية المخصصة",
           description:
-            "تطوير أنظمة إدارة المبيعات، الحجوزات، والمخزون المصممة خصيصاً لتنظيم سير العمل داخل منشأتك.",
+            "نساعدك على تنظيم أعمالك من خلال أنظمة ذكية لإدارة المبيعات والمخزون والعملاء والموظفين والحجوزات والتقارير.",
           spanClass: "lg:col-span-5",
           previewType: "systems",
           metrics: ["ERP / POS", "Role Access", "Live Reports"],
@@ -274,235 +335,246 @@ export const CONTENT: Record<Locale, Dictionary> = {
         {
           id: "uiux",
           tag: "DESIGN // 04",
-          title: "تصميم واجهات وتجربة المستخدم",
+          title: "التصميم وتجربة المستخدم",
           description:
-            "رسم نماذج أولية عصرية وتجارب استخدام مدروسة تضمن سهولة التصفح وجذب الزوار من النظرة الأولى.",
+            "نصمم واجهات عصرية ومدروسة تجعل استخدام منتجاتك الرقمية أكثر سهولة وجاذبية.",
           spanClass: "lg:col-span-4",
           previewType: "uiux",
           metrics: ["Figma Systems", "RTL First", "Prototyping"],
         },
         {
-          id: "support",
-          tag: "CARE // 05",
-          title: "الاستشارات التقنية والدعم الفني",
+          id: "ecommerce",
+          tag: "COMMERCE // 05",
+          title: "حلول التجارة الإلكترونية",
           description:
-            "مرافقتك من مرحلة الفكرة وحتى الإطلاق، مع صيانة دورية وتحديثات مستمرة لضمان استقرار مشروعك.",
+            "نطور متاجر إلكترونية تساعدك على عرض منتجاتك وإدارة طلباتك وتوسيع نطاق نشاطك التجاري.",
           spanClass: "lg:col-span-3",
+          previewType: "ecommerce",
+          metrics: ["Online Pay", "Order Sync"],
+        },
+        {
+          id: "support",
+          tag: "CONSULT // 06",
+          title: "الاستشارات التقنية",
+          description:
+            "نساعدك في اختيار الحلول والتقنيات المناسبة لمشروعك، ونرافقك في مراحل التخطيط والتنفيذ والتطوير.",
+          spanClass: "lg:col-span-12",
           previewType: "support",
-          metrics: ["99.9% Uptime", "24/7 SLA"],
+          metrics: ["Tech Architecture", "Roadmap", "Ongoing Support"],
         },
       ],
     },
+    sectors: {
+      title: "نطور الحلول لمختلف القطاعات",
+      subtitle: "نكيّف التقنية لتلائم طبيعة كل قطاع وتحدياته التشغيلية بدقة واحترافية.",
+      marketingLine: "استثمر في الحلول الرقمية التي تصنع مستقبلك.",
+      items: [
+        { id: "commercial", title: "الشركات والمؤسسات التجارية", icon: "building" },
+        { id: "ecommerce", title: "المتاجر الإلكترونية والتجارة الرقمية", icon: "shopping" },
+        { id: "realestate", title: "العقارات والتسويق العقاري", icon: "home" },
+        { id: "restaurants", title: "المطاعم وخدمات التوصيل", icon: "utensils" },
+        { id: "education", title: "التعليم والتدريب", icon: "graduation" },
+        { id: "medical", title: "العيادات والمراكز الطبية", icon: "stethoscope" },
+        { id: "hotels", title: "الفنادق والحجوزات", icon: "hotel" },
+        { id: "startups", title: "المشاريع الناشئة ورواد الأعمال", icon: "rocket" },
+      ],
+    },
     why: {
-      tag: "03 // لماذا رواد كود؟",
-      title: "معايير هندسية لا تقبل التنازل",
-      subtitle:
-        "نلتزم بأعلى جودة في كل سطر برمجي وفي كل تفصيلة بصرية لضمان استدامة مشروعك.",
+      title: "لماذا تختار رواد كود؟",
+      subtitle: "من الفكرة الأولى إلى الإطلاق، نحن معك في كل خطوة لضمان منتج رقمي يستحق المنافسة.",
+      closingCta: "دعنا نبني معاً تجربة رقمية تستحق المنافسة.",
       items: [
         {
-          id: "tech",
+          id: "custom",
           code: "01",
-          title: "أحدث التقنيات",
-          description:
-            "نعتمد على أطر عمل حديثة وموثوقة تضمن سرعة فائقة، أماناً عالياً، وتوافقاً كاملاً مع المعايير العالمية.",
-          icon: "cpu",
+          title: "حلول مصممة خصيصاً لك",
+          description: "لا نعتمد الحلول الجاهزة عندما تتطلب أعمالك نظاماً مخصصاً.",
+          icon: "sparkles",
         },
         {
           id: "ux",
           code: "02",
-          title: "تصميم يركز على المستخدم",
-          description:
-            "نصمم واجهات بديهية ومريحة للعين ترفع معدلات التحويل وتجعل التفاعل مع نظامك سلساً وممتعاً.",
+          title: "تجربة مستخدم استثنائية",
+          description: "نصمم واجهات تجمع بين الجمال والسهولة والوضوح.",
           icon: "users",
         },
         {
-          id: "deadline",
+          id: "tech",
           code: "03",
-          title: "الالتزام بالمواعيد",
-          description:
-            "خارطة طريق واضحة ومراحل تسليم مجدولة بدقة، مع تقارير تقدم مستمرة دون تأخير.",
-          icon: "clock",
+          title: "تقنيات حديثة",
+          description: "نعتمد التقنيات المناسبة لبناء منتجات رقمية قوية ومستقرة.",
+          icon: "cpu",
+        },
+        {
+          id: "security",
+          code: "04",
+          title: "أداء وأمان",
+          description: "نهتم بسرعة الأنظمة وحماية البيانات وجودة التنفيذ.",
+          icon: "shield",
         },
         {
           id: "scale",
-          code: "04",
-          title: "حلول قابلة للتوسع",
-          description:
-            "بنية برمجية مرنة تنمو مع توسع نشاطك التجاري وتستوعب آلاف المستخدمين دون إعادة بناء.",
+          code: "05",
+          title: "قابلية التطوير",
+          description: "نبني حلولاً يمكن توسيعها مستقبلاً مع نمو أعمالك.",
           icon: "layers",
+        },
+        {
+          id: "partnership",
+          code: "06",
+          title: "شراكة مستمرة",
+          description: "نحرص على استمرار التواصل والدعم بعد تسليم المشروع وفق نطاق الخدمة المتفق عليه.",
+          icon: "handshake",
         },
       ],
     },
     portfolio: {
-      tag: "04 // معرض الأعمال",
-      title: "مشاريع نعتز ببنائها",
-      subtitle:
-        "نماذج مختارة من الأنظمة والمنصات التي صممناها وبرمجناها بعناية. انقر على أي مشروع لاستعراض التفاصيل.",
+      title: "معرض الأعمال",
+      subtitle: "مساحة مخصصة لاستعراض مشاريع رواد كود الحقيقية فور نشرها.",
       filters: [
         { id: "all", label: "الكل" },
         { id: "web", label: "مواقع ويب" },
         { id: "mobile", label: "تطبيقات جوال" },
         { id: "systems", label: "أنظمة إدارية" },
       ],
+      emptyTitle: "معرض الأعمال قيد التجهيز",
+      emptyDescription:
+        "نعمل حالياً على توثيق وإضافة مشاريعنا الحقيقية وتفاصيلها التقنية في هذا القسم. يمكنك استعراض خدماتنا أو التواصل معنا لمناقشة مشروعك القادم.",
+      emptyCta: "ناقش مشروعك معنا",
       viewDetails: "تفاصيل المشروع",
       modalTech: "التقنيات المستخدمة",
       modalImpact: "الأثر والنتائج",
       modalClose: "إغلاق",
       modalCta: "اطلب مشروعاً مشابهاً",
-      projects: [
-        {
-          id: "halls-booking",
-          category: "web",
-          categoryLabel: "مواقع ويب",
-          title: "منصة حجز القاعات والاستراحات",
-          summary:
-            "منصة إلكترونية متكاملة لاستعراض القاعات والمنتجعات، التحقق من التوافر اللحظي، وإتمام الحجز والدفع أونلاين.",
-          details:
-            "تم بناء المنصة بتقنية Next.js مع محرك بحث ذكي يدعم الفلترة حسب المدينة والسعة والميزانية، ولوحة تحكم خاصة لملاك القاعات لإدارة التواريخ والأسعار الموسمية ومنع تعارض الحجوزات.",
-          impact: "تقليص وقت إتمام الحجز إلى أقل من 90 ثانية ورفع نسبة الحجوزات المباشرة بنسبة 45%.",
-          stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Payment Gateway"],
-          year: "2026",
-          accentColor: "#FE6600",
-          previewMock: {
-            url: "booking.rowad-demo.sa",
-            metricLabel: "معدل إتمام الحجز",
-            metricValue: "+45%",
-            status: "LIVE // SSR",
-          },
-        },
-        {
-          id: "sales-inventory",
-          category: "systems",
-          categoryLabel: "أنظمة إدارية",
-          title: "نظام إدارة المبيعات والمخزون",
-          summary:
-            "نظام ERP سحابي لإدارة نقاط البيع، تتبع حركة المستودعات، الفوترة الإلكترونية، والتقارير المالية الفورية.",
-          details:
-            "صُمم النظام خصيصاً للشركات متعددة الفروع لربط المبيعات اللحظية بالمخزون المركزي مع تنبيهات تلقائية لنقص الأصناف، صلاحيات دقيقة للمستخدمين، وتصدير تقارير الضرائب والأرباح.",
-          impact: "توحيد جرد 6 فروع في لوحة لحظية واحدة وتقليل أخطاء التسعير والهدر بنسبة 92%.",
-          stack: ["React", "Node.js", "PostgreSQL", "Prisma", "Redis"],
-          year: "2026",
-          accentColor: "#021D35",
-          previewMock: {
-            url: "erp.rowad-cloud.sa",
-            metricLabel: "دقة الجرد الفوري",
-            metricValue: "99.8%",
-            status: "SYNCED // 3NF",
-          },
-        },
-        {
-          id: "delivery-app",
-          category: "mobile",
-          categoryLabel: "تطبيقات جوال",
-          title: "تطبيق توصيل وطلبات",
-          summary:
-            "تطبيق متكامل للعملاء والمندوبين مع تتبع مباشر على الخريطة، إشعارات فورية، ومحفظة إلكترونية.",
-          details:
-            "تطبيق يعمل بسلاسة على iOS و Android بتجربة مستخدم سريعة تتيح استعراض المتاجر القريبة، جدولة الطلبات، تتبع مسار المندوب لحظياً، وتقييم الخدمة بلمسة واحدة.",
-          impact: "أكثر من 10,000 طلب شهرياً بمتوسط زمن توصيل أقل بـ 22% بفضل التوجيه الذكي.",
-          stack: ["Flutter", "Firebase", "Google Maps API", "REST & WebSockets"],
-          year: "2025",
-          accentColor: "#FE6600",
-          previewMock: {
-            url: "app.rowad-delivery.sa",
-            metricLabel: "زمن الاستجابة",
-            metricValue: "60fps",
-            status: "iOS + ANDROID",
-          },
-        },
-        {
-          id: "real-estate",
-          category: "web",
-          categoryLabel: "مواقع ويب",
-          title: "بوابة عقارية تفاعلية",
-          summary:
-            "منصة عقارية متطورة لعرض المشاريع السكنية والتجارية مع خرائط تفاعلية وحاسبة تمويل فورية.",
-          details:
-            "واجهة عصرية تبرز الوحدات العقارية عبر خرائط تفاعلية تحدد المرافق القريبة، مع جولات مصورة، مقارنة بين الوحدات، ونموذج حجز معاينة مباشر مرتبط بفريق المبيعات.",
-          impact: "مضاعفة طلبات المعاينة المؤهلة 3 مرات خلال الربع الأول من الإطلاق.",
-          stack: ["Next.js", "Motion", "Mapbox", "Headless CMS"],
-          year: "2026",
-          accentColor: "#021D35",
-          previewMock: {
-            url: "aqar.rowad-portal.sa",
-            metricLabel: "نمو المعاينات",
-            metricValue: "3.2x",
-            status: "INTERACTIVE MAP",
-          },
-        },
-      ],
+      projects: [],
     },
     process: {
-      tag: "05 // رحلة العمل",
-      title: "كيف نحول فكرتك إلى منتج حي",
-      subtitle: "منهجية واضحة من 4 مراحل تضمن الشفافية والجودة في كل خطوة.",
+      title: "كيف نعمل؟",
+      subtitle: "رحلة تنفيذ واضحة من 6 مراحل تضمن الشفافية وجودة المخرجات في كل خطوة.",
+      closingCta: "حان الوقت لنقل أعمالك إلى مستوى جديد.",
       steps: [
         {
           number: "01",
-          code: "DISCOVER",
-          title: "الفهم والتحليل",
-          description:
-            "نجتمع معك لفهم أهدافك التجارية، جمهورك المستهدف، وتحديد المتطلبات التقنية بدقة.",
+          code: "LISTEN",
+          title: "الاستماع إلى فكرتك",
+          description: "نفهم أهدافك واحتياجاتك والتحديات التي تواجه مشروعك.",
         },
         {
           number: "02",
-          code: "DESIGN",
-          title: "التصميم والتخطيط",
-          description:
-            "نرسم رحلة المستخدم ونصمم واجهات تفاعلية متكاملة تعكس هويتك قبل كتابة أول سطر كود.",
+          code: "PLAN",
+          title: "تحليل وتخطيط المشروع",
+          description: "نحدد المتطلبات ونضع تصوراً واضحاً للحل.",
         },
         {
           number: "03",
           code: "BUILD",
-          title: "البرمجة والتطوير",
-          description:
-            "نطور الواجهات والخوادم وقواعد البيانات بأحدث التقنيات مع تسليمات مرحلية للمراجعة.",
+          title: "التصميم والتطوير",
+          description: "نحول التصور إلى منتج رقمي احترافي.",
         },
         {
           number: "04",
+          code: "TEST",
+          title: "الاختبار وضمان الجودة",
+          description: "نختبر الأداء والوظائف وتجربة المستخدم.",
+        },
+        {
+          number: "05",
           code: "LAUNCH",
-          title: "الاختبار والإطلاق",
-          description:
-            "نختبر الأداء والأمان عبر جميع الأجهزة ثم نطلق المشروع مع دعم فني واستشارات مستمرة.",
+          title: "الإطلاق والتسليم",
+          description: "نجهز المشروع للإطلاق وفق المتطلبات المتفق عليها.",
+        },
+        {
+          number: "06",
+          code: "EVOLVE",
+          title: "المتابعة والتطوير",
+          description: "نقدم الدعم والصيانة والتحديثات بحسب الاتفاق.",
+        },
+      ],
+    },
+    faq: {
+      title: "الأسئلة الشائعة",
+      subtitle: "إجابات واضحة على أبرز الاستفسارات حول آلية العمل وتنفيذ المشاريع.",
+      items: [
+        {
+          id: "custom-idea",
+          question: "هل يمكنني تنفيذ فكرة برمجية خاصة بي؟",
+          answer: "نعم، نستقبل الأفكار والمشاريع الجديدة ونعمل على تحليلها وتحويلها إلى حلول تقنية تناسب احتياجاتك.",
+        },
+        {
+          id: "custom-design",
+          question: "هل تقدمون تصاميم مخصصة؟",
+          answer: "نعم، نعمل على تصميم واجهات وتجارب استخدام تتناسب مع طبيعة المشروع وهوية النشاط التجاري.",
+        },
+        {
+          id: "timeline",
+          question: "كم يستغرق تنفيذ المشروع؟",
+          answer: "تختلف المدة بحسب حجم المشروع ومتطلباته، ويتم تحديد الجدول الزمني بعد دراسة التفاصيل والاتفاق عليها.",
+        },
+        {
+          id: "scalability",
+          question: "هل يمكن تطوير المشروع مستقبلاً؟",
+          answer: "نعم، نراعي قابلية التوسع والتطوير عند بناء الحلول البرمجية.",
+        },
+        {
+          id: "support",
+          question: "هل تقدمون الدعم الفني بعد إطلاق المشروع؟",
+          answer: "نعم، يمكن توفير خدمات الدعم الفني والصيانة والتحديثات وفق نطاق الخدمة المتفق عليه.",
+        },
+        {
+          id: "quote",
+          question: "كيف يمكنني طلب عرض سعر؟",
+          answer: "يمكنك التواصل معنا عبر نموذج التواصل وإرسال تفاصيل مشروعك، وسنعمل على دراسة احتياجاتك وتحديد المتطلبات.",
+        },
+        {
+          id: "startups",
+          question: "هل يمكنكم تنفيذ مشاريع للشركات الناشئة؟",
+          answer: "نعم، يمكننا العمل على المشاريع الناشئة والأفكار الجديدة وتطوير الحلول المناسبة لمرحلة نموها.",
         },
       ],
     },
     contact: {
-      tag: "06 // تواصل معنا",
-      title: "جاهز لإطلاق مشروعك القادم؟",
+      title: "لديك فكرة مشروع؟ دعنا نحولها إلى واقع.",
       subtitle:
-        "شاركنا فكرتك أو متطلبات نظامك، وسيقوم فريقنا الهندسي بالتواصل معك لتقديم تصور تقني وخطة تنفيذ واضحة.",
+        "سواء كنت تبحث عن موقع إلكتروني احترافي، أو تطبيق جوال، أو نظام إداري متكامل، فإن فريق رواد كود مستعد للاستماع إلى فكرتك ومساعدتك في اتخاذ الخطوة الأولى نحو مشروع رقمي ناجح.",
+      marketingLine: "من الفكرة الأولى إلى الإطلاق، نحن معك في كل خطوة.",
       emailLabel: "البريد الإلكتروني الرسمي",
       copyEmail: "نسخ البريد",
       copiedEmail: "تم النسخ",
-      availability: "متاحون لاستقبال المشاريع الجديدة — استجابة خلال 24 ساعة",
+      availability: "فريق رواد كود جاهز لاستقبال طلبات المشاريع الجديدة",
+      quickActions: {
+        quote: "اطلب عرض سعر",
+        discuss: "ناقش مشروعك معنا",
+        whatsapp: "تواصل عبر واتساب",
+      },
       form: {
-        nameLabel: "الاسم الكامل",
+        nameLabel: "الاسم",
         namePlaceholder: "مثال: رواد كود",
-        contactLabel: "رقم الواتساب أو البريد الإلكتروني",
-        contactPlaceholder: "05xxxxxxxx أو name@company.com",
-        serviceLabel: "نوع الخدمة",
-        servicePlaceholder: "اكتب نوع الخدمة المطلوبة أو اختر من المقترحات...",
+        contactLabel: "وسيلة التواصل",
+        contactPlaceholder: "رقم الواتساب أو البريد الإلكتروني",
+        serviceLabel: "نوع المشروع",
+        servicePlaceholder: "اكتب نوع المشروع المطلوب أو اختر من المقترحات...",
         servicesOptions: [
-          "تطوير موقع ويب أو متجر إلكتروني",
-          "تطوير تطبيق جوال (iOS / Android)",
-          "نظام إداري أو برمجيات خاصة (ERP / CRM)",
-          "تصميم واجهات وتجربة المستخدم (UI/UX)",
-          "استشارة تقنية ودعم فني",
+          "موقع إلكتروني احترافي",
+          "تطبيق جوال (iOS / Android)",
+          "نظام إداري مخصص",
+          "متجر إلكتروني",
+          "تصميم واجهات وتجربة المستخدم",
+          "استشارة تقنية",
         ],
-        detailsLabel: "تفاصيل المشروع",
-        detailsPlaceholder: "حدثنا باختصار عن فكرة مشروعك، أهدافك، والجدول الزمني المتوقع...",
+        budgetLabel: "الميزانية التقديرية (اختيارية)",
+        budgetPlaceholder: "مثال: حسب نطاق المشروع أو رقم تقريبي",
+        detailsLabel: "وصف الفكرة والمتطلبات",
+        detailsPlaceholder: "اشرح فكرتك باختصار وأهم المزايا التي تحتاجها في مشروعك...",
         submit: "إرسال الطلب الآن",
         successTitle: "تم تجهيز طلبك بنجاح!",
-        successDesc:
-          "يمكنك إرسال التفاصيل مباشرة عبر البريد الإلكتروني أو الواتساب بضغطة واحدة ليصلك ردنا فوراً.",
+        successDesc: "اختر وسيلة الإرسال المناسبة لإيصال تفاصيل مشروعك إلى فريق رواد كود مباشرة.",
         sendViaEmail: "إرسال عبر البريد الإلكتروني",
         sendViaWhatsapp: "إرسال عبر واتساب",
         resetForm: "إرسال طلب آخر",
       },
     },
     footer: {
-      copyright: "رواد كود — نصنع الحلول الرقمية للمستقبل. © 2026 جميع الحقوق محفوظة لشركة رواد كود.",
+      copyright: "رواد كود — نصنع التقنية التي تقود أعمالك نحو المستقبل. © 2026 جميع الحقوق محفوظة لشركة رواد كود.",
       whatsappTooltip: "تواصل معنا عبر واتساب",
     },
   },
@@ -511,19 +583,22 @@ export const CONTENT: Record<Locale, Dictionary> = {
       home: "Home",
       about: "About",
       services: "Services",
+      sectors: "Sectors",
       portfolio: "Portfolio",
+      faq: "FAQ",
       contact: "Contact",
       cta: "Start Your Project",
       langToggleTitle: "التبديل إلى العربية",
       themeToggleTitle: "Toggle Theme",
     },
     hero: {
-      badge: "PRECISION SOFTWARE ENGINEERING // ROWAD CODE",
+      slogan: "Crafting Technology That Drives Your Business Forward",
       h1: "Transforming Ambitious Ideas Into Complete Software Solutions.",
       subtitle:
         "At Rowad Code, we design and engineer websites, mobile apps, and intelligent custom systems using modern technologies to give your business a powerful digital edge.",
-      primaryCta: "Start With Us",
-      secondaryCta: "Explore Our Work",
+      marketingLine: "Your idea deserves to become a remarkable digital reality — we build solutions that serve your business goals.",
+      primaryCta: "Request a Quote",
+      secondaryCta: "Explore Services",
       copyCode: "Copy Code",
       copiedCode: "Copied",
       tabs: [
@@ -531,7 +606,7 @@ export const CONTENT: Record<Locale, Dictionary> = {
           id: "web",
           label: "Web Platforms",
           filename: "rowad-platform.tsx",
-          framework: "Next.js 15 • Edge SSR",
+          framework: "Next.js • Edge Architecture",
           latency: "12ms",
           lines: [
             { num: "01", code: "import { createEdgeApp } from '@rowad/core';" },
@@ -539,11 +614,11 @@ export const CONTENT: Record<Locale, Dictionary> = {
             { num: "03", code: "" },
             { num: "04", code: "export const platform = createEdgeApp({", highlight: true },
             { num: "05", code: "  locale: 'en-US', bilingualRTL: true," },
-            { num: "06", code: "  performance: { lighthouse: 99, cache: 'stale-while-revalidate' },", highlight: true },
+            { num: "06", code: "  performance: { seo: 'optimized', responsive: true },", highlight: true },
             { num: "07", code: "  security: ['CSP-Strict', 'ZeroTrust-Auth']," },
             { num: "08", code: "});" },
             { num: "09", code: "" },
-            { num: "10", code: "await platform.deploy({ region: 'me-central-1', zeroDowntime: true });", highlight: true },
+            { num: "10", code: "await platform.deploy({ zeroDowntime: true });", highlight: true },
           ],
         },
         {
@@ -570,7 +645,7 @@ export const CONTENT: Record<Locale, Dictionary> = {
           id: "systems",
           label: "Smart Systems",
           filename: "erp-workflow.ts",
-          framework: "Node.js • PostgreSQL",
+          framework: "Custom ERP • PostgreSQL",
           latency: "14ms",
           lines: [
             { num: "01", code: "export async function syncInventoryLedger(tx: Transaction) {" },
@@ -588,38 +663,48 @@ export const CONTENT: Record<Locale, Dictionary> = {
       ],
     },
     about: {
-      tag: "01 // ABOUT US",
       title: "Your Partners in Innovation & Digital Transformation",
       description:
         "Rowad Code is a software engineering studio specializing in modern digital solutions for individuals and enterprises. We unite design craft with engineering precision to deliver fast, secure, and intuitive products tailored to help your business scale with confidence.",
-      stats: [
-        { value: "+15", numericTarget: 15, prefix: "+", label: "Delivered Tech Projects" },
-        { value: "+98%", numericTarget: 98, prefix: "+", suffix: "%", label: "Client Satisfaction Rate" },
-        { value: "24/7", label: "Continuous Support & Consulting" },
+      marketingQuote: "We translate your needs into exceptional digital experiences — make technology work for your business.",
+      visionTitle: "Our Vision",
+      visionText:
+        "To be a trusted technology partner in driving digital transformation, contributing to a more advanced digital future through innovative and sustainable software solutions.",
+      missionTitle: "Our Mission",
+      missionText:
+        "Delivering integrated software and tech solutions that help individuals and businesses grow, optimize operations, and strengthen their digital presence through innovation, quality, and usability.",
+      valuesTitle: "Our Core Values",
+      values: [
+        { title: "Innovation", description: "Always pursuing smarter ideas and technical solutions." },
+        { title: "Quality", description: "Attention to the finest details in design and code." },
+        { title: "Professionalism", description: "Committed to modern software engineering standards." },
+        { title: "Transparency", description: "Clear, honest communication with our clients." },
+        { title: "Continuity", description: "Evolving solutions and keeping pace with tech shifts." },
+        { title: "Client Satisfaction", description: "Your project's success is the measure of ours." },
       ],
     },
     services: {
-      tag: "02 // SERVICES",
-      title: "Engineering Solutions Built for Growth",
+      title: "Integrated Services Built for Growth",
       subtitle:
-        "Every digital product is crafted as resilient, scalable infrastructure paired with refined interfaces.",
+        "Digital solutions designed to grow with your ambitions — uniting solid engineering with refined user experience.",
+      closingCta: "Your next project starts with an idea, and we are here to build it.",
       items: [
         {
           id: "web",
           tag: "WEB // 01",
           title: "Web Development",
           description:
-            "Designing and engineering corporate websites, e-commerce stores, and responsive interactive platforms with blazing speed.",
+            "Building professional websites that reflect your brand identity, deliver fast smooth browsing, and are fully responsive and SEO-ready.",
           spanClass: "lg:col-span-7",
           previewType: "web",
-          metrics: ["99 Performance", "SEO Ready", "SSR / Edge"],
+          metrics: ["SEO Ready", "Responsive", "High Speed"],
         },
         {
           id: "mobile",
           tag: "MOBILE // 02",
           title: "Mobile App Development",
           description:
-            "Building seamless Android & iOS applications with fluid UX tailored to reach your customers anywhere.",
+            "Turning your ideas into practical mobile applications that connect customers effortlessly to your services on smartphones.",
           spanClass: "lg:col-span-5",
           previewType: "mobile",
           metrics: ["iOS & Android", "60fps UI", "Push & GPS"],
@@ -629,7 +714,7 @@ export const CONTENT: Record<Locale, Dictionary> = {
           tag: "SYSTEMS // 03",
           title: "Custom Management Systems",
           description:
-            "Tailored sales, booking, and inventory management platforms engineered to streamline your internal operations.",
+            "Streamlining your operations with smart systems for sales, inventory, customers, staff, bookings, and real-time reporting.",
           spanClass: "lg:col-span-5",
           previewType: "systems",
           metrics: ["ERP / POS", "Role Access", "Live Reports"],
@@ -639,233 +724,244 @@ export const CONTENT: Record<Locale, Dictionary> = {
           tag: "DESIGN // 04",
           title: "UI/UX Product Design",
           description:
-            "Modern prototypes and thoughtful user journeys that ensure effortless navigation and immediate engagement.",
+            "Crafting modern, thoughtful interfaces that make your digital products intuitive, clear, and engaging.",
           spanClass: "lg:col-span-4",
           previewType: "uiux",
           metrics: ["Figma Systems", "RTL & LTR", "Prototyping"],
         },
         {
-          id: "support",
-          tag: "CARE // 05",
-          title: "Tech Consulting & Support",
+          id: "ecommerce",
+          tag: "COMMERCE // 05",
+          title: "E-Commerce Solutions",
           description:
-            "Guiding you from initial concept to launch, with ongoing maintenance and updates to keep your system rock-solid.",
+            "Developing online stores that help you showcase products, manage orders seamlessly, and expand your business reach.",
           spanClass: "lg:col-span-3",
+          previewType: "ecommerce",
+          metrics: ["Online Pay", "Order Sync"],
+        },
+        {
+          id: "support",
+          tag: "CONSULT // 06",
+          title: "Tech Consulting",
+          description:
+            "Guiding you in selecting the right architecture and technologies, accompanying you through planning, execution, and growth.",
+          spanClass: "lg:col-span-12",
           previewType: "support",
-          metrics: ["99.9% Uptime", "24/7 SLA"],
+          metrics: ["Tech Architecture", "Roadmap", "Ongoing Support"],
         },
       ],
     },
+    sectors: {
+      title: "Solutions Tailored Across Sectors",
+      subtitle: "We adapt technology to fit each industry's unique operational workflows and goals.",
+      marketingLine: "Invest in digital solutions that shape your future.",
+      items: [
+        { id: "commercial", title: "Commercial Enterprises", icon: "building" },
+        { id: "ecommerce", title: "E-Commerce & Digital Retail", icon: "shopping" },
+        { id: "realestate", title: "Real Estate & Property Marketing", icon: "home" },
+        { id: "restaurants", title: "Restaurants & Delivery Services", icon: "utensils" },
+        { id: "education", title: "Education & Training", icon: "graduation" },
+        { id: "medical", title: "Clinics & Medical Centers", icon: "stethoscope" },
+        { id: "hotels", title: "Hotels & Reservations", icon: "hotel" },
+        { id: "startups", title: "Startups & Entrepreneurs", icon: "rocket" },
+      ],
+    },
     why: {
-      tag: "03 // WHY ROWAD CODE",
-      title: "Uncompromising Engineering Standards",
-      subtitle:
-        "We uphold strict quality in every line of code and every visual detail to ensure lasting value.",
+      title: "Why Choose Rowad Code?",
+      subtitle: "From the first idea to launch, we stand beside you at every step to build a competitive product.",
+      closingCta: "Let's build a digital experience worthy of competing.",
       items: [
         {
-          id: "tech",
+          id: "custom",
           code: "01",
-          title: "Modern Tech Stack",
-          description:
-            "We build on battle-tested frameworks delivering exceptional speed, security, and global compliance.",
-          icon: "cpu",
+          title: "Tailored Solutions",
+          description: "We don't rely on generic templates when your business requires a custom system.",
+          icon: "sparkles",
         },
         {
           id: "ux",
           code: "02",
-          title: "User-Centered Design",
-          description:
-            "Intuitive, high-clarity interfaces that boost conversion and make every interaction effortless.",
+          title: "Exceptional UX",
+          description: "Interfaces that unite visual beauty, ease of use, and clarity.",
           icon: "users",
         },
         {
-          id: "deadline",
+          id: "tech",
           code: "03",
-          title: "On-Time Delivery",
-          description:
-            "Clear roadmaps and milestone-driven execution with transparent progress updates.",
-          icon: "clock",
+          title: "Modern Technologies",
+          description: "Selecting the right modern stack to build resilient, stable digital products.",
+          icon: "cpu",
+        },
+        {
+          id: "security",
+          code: "04",
+          title: "Performance & Security",
+          description: "Focused on system speed, data protection, and clean execution.",
+          icon: "shield",
         },
         {
           id: "scale",
-          code: "04",
+          code: "05",
           title: "Scalable Architecture",
-          description:
-            "Flexible foundations engineered to grow alongside your business without costly rewrites.",
+          description: "Building solutions that expand seamlessly as your business grows.",
           icon: "layers",
+        },
+        {
+          id: "partnership",
+          code: "06",
+          title: "Ongoing Partnership",
+          description: "Continued communication and support post-delivery per the agreed service scope.",
+          icon: "handshake",
         },
       ],
     },
     portfolio: {
-      tag: "04 // PORTFOLIO",
-      title: "Selected Work & Case Studies",
-      subtitle:
-        "A curated showcase of platforms and systems we have engineered. Click any project to inspect its architecture.",
+      title: "Portfolio",
+      subtitle: "A dedicated space for showcasing Rowad Code's real client projects.",
       filters: [
         { id: "all", label: "All" },
         { id: "web", label: "Websites" },
         { id: "mobile", label: "Mobile Apps" },
         { id: "systems", label: "Systems" },
       ],
+      emptyTitle: "Portfolio Under Preparation",
+      emptyDescription:
+        "We are currently curating and publishing our real client projects and case studies here. Explore our services or reach out to discuss your upcoming project.",
+      emptyCta: "Discuss Your Project",
       viewDetails: "Inspect Project",
       modalTech: "Technology Stack",
       modalImpact: "Business Impact",
       modalClose: "Close",
       modalCta: "Request Similar Project",
-      projects: [
-        {
-          id: "halls-booking",
-          category: "web",
-          categoryLabel: "Websites",
-          title: "Venues & Resorts Booking Platform",
-          summary:
-            "Full-featured booking portal for event halls and resorts with real-time availability and online payments.",
-          details:
-            "Built with Next.js featuring smart multi-criteria search, instant calendar locking, and a dedicated vendor dashboard for seasonal pricing and reservation management.",
-          impact: "Cut checkout time under 90 seconds and increased direct online bookings by 45%.",
-          stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Payment Gateway"],
-          year: "2026",
-          accentColor: "#FE6600",
-          previewMock: {
-            url: "booking.rowad-demo.sa",
-            metricLabel: "Booking Conversion",
-            metricValue: "+45%",
-            status: "LIVE // SSR",
-          },
-        },
-        {
-          id: "sales-inventory",
-          category: "systems",
-          categoryLabel: "Systems",
-          title: "Sales & Inventory ERP System",
-          summary:
-            "Cloud ERP for POS operations, multi-warehouse stock tracking, e-invoicing, and real-time financial reports.",
-          details:
-            "Engineered for multi-branch businesses to sync live sales with central inventory, automated low-stock alerts, granular role permissions, and instant tax/profit exports.",
-          impact: "Unified 6 branches in one live dashboard and reduced pricing/stock discrepancies by 92%.",
-          stack: ["React", "Node.js", "PostgreSQL", "Prisma", "Redis"],
-          year: "2026",
-          accentColor: "#021D35",
-          previewMock: {
-            url: "erp.rowad-cloud.sa",
-            metricLabel: "Inventory Accuracy",
-            metricValue: "99.8%",
-            status: "SYNCED // 3NF",
-          },
-        },
-        {
-          id: "delivery-app",
-          category: "mobile",
-          categoryLabel: "Mobile Apps",
-          title: "On-Demand Delivery App",
-          summary:
-            "Dual customer & courier mobile app with live map tracking, instant push alerts, and digital wallet.",
-          details:
-            "Smooth cross-platform iOS & Android app enabling nearby store discovery, scheduled orders, real-time courier routing, and one-tap service ratings.",
-          impact: "10,000+ monthly orders with 22% faster average delivery times via smart routing.",
-          stack: ["Flutter", "Firebase", "Google Maps API", "REST & WebSockets"],
-          year: "2025",
-          accentColor: "#FE6600",
-          previewMock: {
-            url: "app.rowad-delivery.sa",
-            metricLabel: "Frame Rate",
-            metricValue: "60fps",
-            status: "iOS + ANDROID",
-          },
-        },
-        {
-          id: "real-estate",
-          category: "web",
-          categoryLabel: "Websites",
-          title: "Interactive Real Estate Portal",
-          summary:
-            "Modern property showcase for residential & commercial developments with interactive maps and mortgage calculator.",
-          details:
-            "Editorial interface highlighting properties on interactive maps with nearby amenities, virtual tours, side-by-side unit comparisons, and direct viewing scheduling.",
-          impact: "Tripled qualified viewing requests within the first quarter post-launch.",
-          stack: ["Next.js", "Motion", "Mapbox", "Headless CMS"],
-          year: "2026",
-          accentColor: "#021D35",
-          previewMock: {
-            url: "aqar.rowad-portal.sa",
-            metricLabel: "Lead Growth",
-            metricValue: "3.2x",
-            status: "INTERACTIVE MAP",
-          },
-        },
-      ],
+      projects: [],
     },
     process: {
-      tag: "05 // WORK PROCESS",
-      title: "How We Turn Ideas Into Reality",
-      subtitle: "A structured 4-stage methodology ensuring clarity and quality at every milestone.",
+      title: "How We Work",
+      subtitle: "A clear 6-stage delivery journey ensuring transparency and quality at every milestone.",
+      closingCta: "It's time to take your business to the next level.",
       steps: [
         {
           number: "01",
-          code: "DISCOVER",
-          title: "Discovery & Analysis",
-          description:
-            "We align on your business goals, target audience, and exact technical specifications.",
+          code: "LISTEN",
+          title: "Listening to Your Idea",
+          description: "We understand your goals, needs, and the challenges your project faces.",
         },
         {
           number: "02",
-          code: "DESIGN",
-          title: "Design & Architecture",
-          description:
-            "We map user journeys and craft interactive UI prototypes before writing the first line of code.",
+          code: "PLAN",
+          title: "Analysis & Planning",
+          description: "We define requirements and architect a clear solution blueprint.",
         },
         {
           number: "03",
           code: "BUILD",
-          title: "Engineering & Development",
-          description:
-            "We build frontend, backend, and databases with modern stacks and milestone previews.",
+          title: "Design & Development",
+          description: "We transform the blueprint into a polished digital product.",
         },
         {
           number: "04",
+          code: "TEST",
+          title: "Testing & QA",
+          description: "We thoroughly test performance, functionality, and user experience.",
+        },
+        {
+          number: "05",
           code: "LAUNCH",
-          title: "Testing & Launch",
-          description:
-            "Rigorous cross-device QA and security checks, followed by launch and continuous support.",
+          title: "Launch & Delivery",
+          description: "We prepare and launch the project according to agreed specifications.",
+        },
+        {
+          number: "06",
+          code: "EVOLVE",
+          title: "Follow-up & Growth",
+          description: "Providing support, maintenance, and updates as agreed.",
+        },
+      ],
+    },
+    faq: {
+      title: "Frequently Asked Questions",
+      subtitle: "Clear answers to common questions about our workflow and project delivery.",
+      items: [
+        {
+          id: "custom-idea",
+          question: "Can I build my own custom software idea?",
+          answer: "Yes, we welcome new ideas and projects, analyze them, and turn them into technical solutions tailored to your needs.",
+        },
+        {
+          id: "custom-design",
+          question: "Do you provide custom designs?",
+          answer: "Yes, we craft custom UI and user experiences tailored to your project's nature and brand identity.",
+        },
+        {
+          id: "timeline",
+          question: "How long does project execution take?",
+          answer: "Timelines depend on project scope and requirements, and are agreed upon after reviewing all details.",
+        },
+        {
+          id: "scalability",
+          question: "Can the project be expanded in the future?",
+          answer: "Yes, we design software architectures with future scalability and growth in mind.",
+        },
+        {
+          id: "support",
+          question: "Do you offer technical support after launch?",
+          answer: "Yes, post-launch support, maintenance, and updates can be provided according to the agreed service scope.",
+        },
+        {
+          id: "quote",
+          question: "How can I request a price quote?",
+          answer: "Reach out via the contact form with your project details, and we will study your requirements and get back to you.",
+        },
+        {
+          id: "startups",
+          question: "Do you work with startups?",
+          answer: "Yes, we collaborate with startups and new ventures to build solutions suited to their growth stage.",
         },
       ],
     },
     contact: {
-      tag: "06 // CONTACT US",
-      title: "Ready to Launch Your Next Project?",
+      title: "Have a Project Idea? Let's Turn It Into Reality.",
       subtitle:
-        "Share your idea or system requirements, and our engineering team will respond with a clear technical roadmap.",
+        "Whether you need a professional website, a mobile app, or an integrated management system, the Rowad Code team is ready to listen and help you take the first step.",
+      marketingLine: "From the first idea to launch, we are with you every step of the way.",
       emailLabel: "Official Email",
       copyEmail: "Copy Email",
       copiedEmail: "Copied",
-      availability: "Accepting new projects — Response within 24 hours",
+      availability: "Rowad Code team is ready for new project inquiries",
+      quickActions: {
+        quote: "Request a Quote",
+        discuss: "Discuss Your Project",
+        whatsapp: "Chat on WhatsApp",
+      },
       form: {
-        nameLabel: "Full Name",
+        nameLabel: "Name",
         namePlaceholder: "e.g. Rowad Code",
-        contactLabel: "WhatsApp Number or Email",
-        contactPlaceholder: "+966 5x xxx xxxx or name@company.com",
-        serviceLabel: "Service Type",
-        servicePlaceholder: "Type your desired service or pick a suggestion...",
+        contactLabel: "Contact Method",
+        contactPlaceholder: "WhatsApp number or email address",
+        serviceLabel: "Project Type",
+        servicePlaceholder: "Type your desired project or pick a suggestion...",
         servicesOptions: [
-          "Web Development / E-Commerce",
-          "Mobile App Development (iOS / Android)",
-          "Custom Management System (ERP / CRM)",
-          "UI/UX Product Design",
-          "Tech Consulting & Support",
+          "Professional Website",
+          "Mobile App (iOS / Android)",
+          "Custom Management System",
+          "E-Commerce Store",
+          "UI/UX Design",
+          "Tech Consulting",
         ],
-        detailsLabel: "Project Details",
-        detailsPlaceholder: "Briefly describe your project goals, features, and expected timeline...",
+        budgetLabel: "Estimated Budget (Optional)",
+        budgetPlaceholder: "e.g. Flexible or approximate range",
+        detailsLabel: "Idea & Requirements",
+        detailsPlaceholder: "Briefly describe your idea and key features needed...",
         submit: "Submit Request",
         successTitle: "Your Request Is Ready!",
-        successDesc:
-          "Send your details directly via Email or WhatsApp in one click for an immediate response.",
+        successDesc: "Choose your preferred channel to send your project details directly to Rowad Code.",
         sendViaEmail: "Send via Email",
         sendViaWhatsapp: "Send via WhatsApp",
         resetForm: "Send Another Request",
       },
     },
     footer: {
-      copyright: "Rowad Code — Engineering Digital Solutions for the Future. © 2026 All Rights Reserved.",
+      copyright: "Rowad Code — Crafting Technology That Drives Your Business Forward. © 2026 All Rights Reserved.",
       whatsappTooltip: "Chat on WhatsApp",
     },
   },

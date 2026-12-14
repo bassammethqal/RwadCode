@@ -15,6 +15,7 @@ export function ContactSection() {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [service, setService] = useState("");
+  const [budget, setBudget] = useState("");
   const [details, setDetails] = useState("");
 
   const handleCopyEmail = () => {
@@ -30,18 +31,24 @@ export function ContactSection() {
 
   const buildMessageBody = () => {
     const selectedService = service || t.contact.form.servicesOptions[0];
+    const budgetText = budget.trim() ? budget.trim() : isRtl ? "غير محددة" : "Not specified";
     return isRtl
-      ? `مرحباً فريق رواد كود،\nالاسم: ${name}\nالتواصل: ${contact}\nالخدمة المطلوبة: ${selectedService}\nتفاصيل المشروع:\n${details}`
-      : `Hello Rowad Code Team,\nName: ${name}\nContact: ${contact}\nService: ${selectedService}\nProject Details:\n${details}`;
+      ? `مرحباً فريق رواد كود،\nالاسم: ${name}\nوسيلة التواصل: ${contact}\nنوع المشروع: ${selectedService}\nالميزانية التقديرية: ${budgetText}\nوصف الفكرة والمتطلبات:\n${details}`
+      : `Hello Rowad Code Team,\nName: ${name}\nContact: ${contact}\nProject Type: ${selectedService}\nEstimated Budget: ${budgetText}\nIdea & Requirements:\n${details}`;
   };
 
   const mailtoHref = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-    isRtl ? `طلب مشروع جديد — ${name}` : `New Project Inquiry — ${name}`
+    isRtl ? `طلب مشروع جديد — ${name || "رواد كود"}` : `New Project Inquiry — ${name || "Rowad Code"}`
   )}&body=${encodeURIComponent(buildMessageBody())}`;
 
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     buildMessageBody()
   )}`;
+
+  const focusForm = (preset?: string) => {
+    if (preset) setService(preset);
+    document.getElementById("rc-name")?.focus();
+  };
 
   return (
     <section id="contact" className="scroll-mt-20 py-20 lg:py-28 relative border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -57,12 +64,40 @@ export function ContactSection() {
               >
                 {t.contact.title}
               </h2>
-              <p className={`text-base sm:text-lg text-[var(--text-secondary)] ${isRtl ? "leading-[1.85]" : "leading-[1.7]"}`}>
+              <p className={`text-base sm:text-lg text-[var(--text-secondary)] mb-4 ${isRtl ? "leading-[1.85]" : "leading-[1.7]"}`}>
                 {t.contact.subtitle}
               </p>
+              <p className="text-sm font-semibold text-[#FE6600]">{t.contact.marketingLine}</p>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            {/* Clear Action Buttons */}
+            <Reveal delay={0.08} className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => focusForm()}
+                className="h-11 px-4 rounded-xl bg-[#FE6600] hover:bg-[#E55A00] text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {t.contact.quickActions.quote}
+              </button>
+              <button
+                type="button"
+                onClick={() => focusForm()}
+                className="h-11 px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[#FE6600]/60 text-[var(--text-primary)] text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {t.contact.quickActions.discuss}
+              </button>
+              <a
+                href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-11 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{t.contact.quickActions.whatsapp}</span>
+              </a>
+            </Reveal>
+
+            <Reveal delay={0.12}>
               <div className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] space-y-5">
                 <div className="flex items-center gap-2.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
@@ -116,7 +151,7 @@ export function ContactSection() {
           >
             <div className="p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_20px_50px_-24px_rgba(2,29,53,0.14)]">
               {submitted ? (
-                <div className="py-8 text-center space-y-5">
+                <div className="py-8 text-center space-y-5" aria-live="polite">
                   <div className="w-14 h-14 rounded-2xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
@@ -153,6 +188,7 @@ export function ContactSection() {
                       setName("");
                       setContact("");
                       setService("");
+                      setBudget("");
                       setDetails("");
                     }}
                     className="text-xs font-semibold text-[var(--text-muted)] hover:text-[#FE6600] underline underline-offset-4 cursor-pointer"
@@ -215,7 +251,7 @@ export function ContactSection() {
                             key={opt}
                             type="button"
                             onClick={() => setService(opt)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                               selected
                                 ? "bg-[#FE6600] text-white border-[#FE6600]"
                                 : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[#FE6600]/50"
@@ -226,6 +262,20 @@ export function ContactSection() {
                         );
                       })}
                     </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="rc-budget" className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                      {t.contact.form.budgetLabel}
+                    </label>
+                    <input
+                      id="rc-budget"
+                      type="text"
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      placeholder={t.contact.form.budgetPlaceholder}
+                      className="w-full h-12 px-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#FE6600] focus:ring-2 focus:ring-[#FE6600]/20 transition-all"
+                    />
                   </div>
 
                   <div>
