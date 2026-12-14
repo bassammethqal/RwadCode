@@ -2,8 +2,9 @@ export const SITE_CONFIG = {
   brandNameAr: "رواد كود",
   brandNameEn: "Rowad Code",
   email: "rwadcode2026@gmail.com",
-  // عدّل رقم الواتساب هنا بصيغة دولية بدون + أو أصفار بادئة (مثال: 966500000000)
-  whatsappNumber: "966500000000",
+  whatsappNumber: "967770499151",
+  whatsappDisplay: "+967 770 499 151",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597421648173&mibextid=ZbWKwL",
   logoPath: "/logo.png",
   colors: {
     navy: "#021D35",
