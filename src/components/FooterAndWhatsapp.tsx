@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { MessageCircle } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { SITE_CONFIG } from "@/config/site";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   const { t } = useApp();
@@ -29,17 +30,7 @@ export function Footer() {
           <p className="text-sm text-slate-300 text-center sm:text-end leading-relaxed">
             {t.footer.copyright}
           </p>
-          <a
-            href={SITE_CONFIG.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#1877F2] text-white flex items-center justify-center transition-colors shrink-0"
-          >
-            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-            </svg>
-          </a>
+          <SocialLinks variant="footer" />
         </div>
       </div>
     </footer>
