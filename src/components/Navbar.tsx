@@ -71,7 +71,7 @@ export function Navbar() {
             <a
               href="#hero"
               aria-label={`${SITE_CONFIG.brandNameAr} | ${SITE_CONFIG.brandNameEn}`}
-              className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FE6600] rounded-lg p-1"
+              className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FE6600] rounded-xl p-1 dark:bg-white/95 dark:px-2.5 dark:py-1 transition-colors"
             >
               <img
                 src={SITE_CONFIG.logoPath}

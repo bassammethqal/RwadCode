@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>رواد كود — إعلان الافتتاح الرسمي (كاروسيل 1080×1350)</title>
+  <link rel="stylesheet" href="./thmanyah-fonts.css" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --navy: #021D35;
+      --slate: #475569;
+      --muted: #64748B;
+      --orange: #FE6600;
+      --orange-soft: #FFF5EE;
+      --navy-soft: #F1F5F9;
+      --border: #E2E8F0;
+      --border-orange: rgba(254, 102, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #E2E8F0;
+      font-family: "Thmanyah Sans", system-ui, sans-serif;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 10px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--orange) 100%);
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .slide-counter {
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1.5px solid var(--border);
+      padding: 10px 24px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .slide-counter span {
+      color: var(--orange);
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 42px;
+      padding: 24px 0;
+    }
+
+    h1, h2, h3 {
+      font-family: "Thmanyah Serif Display", "Thmanyah Sans", sans-serif;
+      color: var(--navy);
+    }
+
+    .title-mega {
+      font-size: 102px;
+      font-weight: 900;
+      line-height: 1.18;
+    }
+
+    .title-xl {
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1.22;
+    }
+
+    .accent {
+      color: var(--orange);
+    }
+
+    .lead-lg {
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--slate);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      border: 2px solid var(--border-orange);
+      color: var(--orange);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .tag-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .big-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .big-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 36px;
+      border-radius: 26px;
+      background: var(--navy-soft);
+      border: 2px solid var(--border);
+    }
+
+    .big-item.highlight {
+      background: var(--orange-soft);
+      border-color: var(--border-orange);
+    }
+
+    .big-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .big-item h3 {
+      font-size: 40px;
+      font-weight: 900;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .ig-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      direction: ltr;
+    }
+
+    .ig-handle svg {
+      color: var(--orange);
+    }
+
+    .swipe-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .swipe-hint svg {
+      color: var(--orange);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: OFFICIAL LAUNCH -->
+  <section class="slide" id="slide-1">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>01</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <div class="tag-pill">
+        <span class="tag-dot"></span>
+        <span>إعلان انطلاق رسمي</span>
+      </div>
+
+      <h1 class="title-mega">
+        انطلقت<br /><span class="accent">رواد كود</span> رسمياً
+      </h1>
+
+      <p class="lead-lg" style="color: var(--navy); font-weight: 700;">
+        نصنع التقنية التي تقود أعمالك نحو المستقبل.
+      </p>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint">
+        <span>اسحب</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- SLIDE 2: OUR PURPOSE -->
+  <section class="slide" id="slide-2">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>02</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <h2 class="title-mega">
+        فكرتك تستحق<br /><span class="accent">واقعاً رقمياً</span>
+      </h2>
+
+      <div style="background: var(--orange-soft); border: 2px solid var(--border-orange); border-radius: 28px; padding: 44px;">
+        <p class="lead-lg" style="color: var(--navy); font-weight: 700;">
+          لا نقدم مجرد برمجيات،<br />بل نصنع حلولاً تخدم أهداف أعمالك.
+        </p>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint">
+        <span>التالي</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: WHAT WE BUILD -->
+  <section class="slide" id="slide-3">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>03</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <h2 class="title-xl">
+        ماذا <span class="accent">نبني</span> لك؟
+      </h2>
+
+      <div class="big-stack">
+        <div class="big-item highlight">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>مواقع إلكترونية</h3>
+        </div>
+
+        <div class="big-item">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+          </div>
+          <h3>تطبيقات الجوال</h3>
+        </div>
+
+        <div class="big-item highlight">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          </div>
+          <h3>أنظمة ذكية ومخصصة</h3>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint">
+        <span>التالي</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4: WHY ROWAD CODE -->
+  <section class="slide" id="slide-4">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>04</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <h2 class="title-xl">
+        جودة تقنية<br /><span class="accent">بلا تنازل</span>
+      </h2>
+
+      <div class="big-stack">
+        <div class="big-item">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>تصميم مخصص</h3>
+        </div>
+
+        <div class="big-item highlight">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>أداء وأمان</h3>
+        </div>
+
+        <div class="big-item">
+          <div class="big-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>قابلية للتوسع</h3>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint">
+        <span>التالي</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- SLIDE 5: READY FOR YOUR PROJECT -->
+  <section class="slide" id="slide-5">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>05</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <h2 class="title-mega">
+        جاهزون لاستقبال<br /><span class="accent">مشروعك</span>
+      </h2>
+
+      <p class="lead-lg" style="color: var(--navy); font-weight: 700;">
+        من الفكرة الأولى إلى الإطلاق،<br />نحن معك في كل خطوة.
+      </p>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint">
+        <span>التالي</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+    </footer>
+  </section>
+
+  <!-- SLIDE 6: START NOW CTA -->
+  <section class="slide" id="slide-6">
+    <header class="slide-header">
+      <img src="./logo.png" alt="رواد كود" class="brand-logo" />
+      <div class="slide-counter"><span>06</span> / 06</div>
+    </header>
+
+    <main class="slide-body">
+      <h2 class="title-mega">
+        ابدأ <span class="accent">الآن</span>
+      </h2>
+
+      <div style="background: var(--orange-soft); border: 2px solid var(--border-orange); border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 18px; padding: 26px 30px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 26px; font-weight: 700; color: var(--slate);">واتساب</span>
+          <span style="font-size: 32px; font-weight: 900; color: var(--navy); direction: ltr;">+967 770 499 151</span>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 18px; padding: 26px 30px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 26px; font-weight: 700; color: var(--slate);">البريد</span>
+          <span style="font-size: 28px; font-weight: 700; color: var(--navy); direction: ltr;">rwadcode2026@gmail.com</span>
+        </div>
+      </div>
+
+      <div style="background: var(--navy); color: #FFFFFF; border-radius: 22px; padding: 28px 34px; text-align: center; font-size: 34px; font-weight: 900;">
+        تواصل معنا لبدء <span style="color: var(--orange);">مشروعك</span>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <div class="ig-handle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span>@rwadcode2026</span>
+      </div>
+      <div class="swipe-hint" style="color: var(--orange);">
+        <span>رواد كود | Rowad Code</span>
+      </div>
+    </footer>
+  </section>
+
+</body>
+</html>
